@@ -1,0 +1,23 @@
+<ion-item>
+
+  <ion-label class="ion-text-wrap">    
+    <ion-text>
+      {{product?.name}}
+    </ion-text>
+    <p>
+      {{product?.description}}
+    </p>
+    <ion-text>
+      <p>{{currency}}{{product?.price | number: '0.2-2'}}</p>
+    </ion-text>
+  </ion-label>
+
+  <div slot="end">
+
+    <ion-thumbnail>
+      <img *ngIf="product?.thumbnail" [src]="product?.thumbnail" />
+    </ion-thumbnail>
+
+  </div>
+
+</ion-item>

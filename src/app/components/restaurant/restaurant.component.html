@@ -1,0 +1,17 @@
+<ion-item lines="none">
+  <ion-thumbnail slot="start">
+    <img [src]="restaurant?.image_url" />
+  </ion-thumbnail>
+  <ion-label>
+    <ion-text color="black">
+      <h4>{{restaurant?.name}}</h4>
+    </ion-text>
+    <ion-text color="success">
+      <span *ngIf="restaurant?.rating! > 0">
+        <ion-icon name="star"></ion-icon>{{restaurant?.rating}} .
+      </span>
+      {{restaurant?.delivery_time_minutes}} mins.
+      {{(restaurant?.average_price_per_person ?? 0) | price:'USD':'symbol':'0.2-2':'en-US' }} para 1.
+    </ion-text>
+  </ion-label>
+</ion-item>

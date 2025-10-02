@@ -1,0 +1,14 @@
+<ion-row  *ngIf="bannerImages?.length! > 0">
+  <div>
+    <swiper-container
+    [modules]="swiperModules"
+    [slidesPerView]="1.2"
+    [spaceBetween]="20"
+    [pagination]="{clickable: true, dynamicBullets: true}"
+    (swiperreachend)="onReachEnd()">
+    <swiper-slide *ngFor="let image of bannerImages" (click)="goToRestaurant(image)">
+      <img [src]="image?.thumbnail_url" />
+    </swiper-slide>
+  </swiper-container>
+  </div>
+</ion-row>

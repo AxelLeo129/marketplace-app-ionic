@@ -1,0 +1,65 @@
+<ion-content class="ion-padding">
+
+  <ion-list *ngIf="from && (!query || query?.length == 0)">
+
+    <ion-list-header>
+      <ion-text color="secondary">
+        <h5>DIRECCIONES GUARDADAS</h5>
+      </ion-text>
+    </ion-list-header>
+
+    <ion-item *ngFor="let savedPlace of savedPlaces" (click)="selectSavedPlace(savedPlace)">
+      <ion-icon name="location-outline" slot="start"></ion-icon>
+      <ion-label>
+        {{savedPlace?.exactAddress}}
+        <p class="ion-text-wrap">{{savedPlace?.exactAddress}}</p>
+      </ion-label>
+    </ion-item>
+
+    @if(savedPlaces.length == 0) {<ion-item>
+      <ion-icon name="alert-outline" slot="start"></ion-icon>
+      <ion-label>
+        No hay direcciones guardadas
+        <p class="ion-text-wrap">Guarda una dirección para acceder a ella más rápido</p>
+      </ion-label>
+    </ion-item>}
+
+    <ion-item lines="none" (click)="dismiss('add')">
+      <ion-icon slot="start" name="add" color="primary"></ion-icon>
+      <ion-text color="primary">
+        <h5>AGREGAR NUEVA DIRECCIÓN</h5>
+      </ion-text>
+    </ion-item>
+
+    @if(from == 'cart') {
+    <ion-item (click)="selectStore()">
+      <ion-thumbnail slot="start">
+        <div class="img-wrapper">
+          <img *ngIf="store?.image_url" [src]="store.image_url" />
+          <div class="overlay"></div>
+        </div>
+      </ion-thumbnail>
+      <ion-label>
+        Recoger en sucursal
+        <p class="ion-text-wrap">Retiro en la sucursal {{ store.name }} en {{ store.delivery_time_minutes }} minutos.
+        </p>
+      </ion-label>
+    </ion-item>
+    }
+
+  </ion-list>
+
+  <ion-list *ngIf="places?.length! > 0 && query?.length! > 0">
+    <ion-list-header>
+      <h5>RESULTADOS DE BUSQUEDA</h5>
+    </ion-list-header>
+    <ion-item *ngFor="let place of places" (click)="choosePlace(place)">
+      <ion-icon slot="start" name="location-outline"></ion-icon>
+      <ion-label>
+        {{place?.city}}
+        <p>{{place?.exactAddress}}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

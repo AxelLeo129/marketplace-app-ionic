@@ -1,0 +1,214 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Orden #{{order.order_number}}</ion-title>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/account" text="Volver" color="black"></ion-back-button>
+    </ion-buttons>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" color="success" (click)="openSupportChat()">AYUDA</ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content color="light">
+
+  <ion-item class="delivery_details" lines="full"
+    *ngIf="(order?.status == 'ready_to_pick_up' || order?.status == 'accepted')">
+    <ion-label>
+      {{order.status == 'ready_to_pick_up' ? 'Listo para recoger' : 'En preparación por ' + order.store.name}}
+    </ion-label>
+  </ion-item>
+
+  <ion-item class="delivery_details" lines="full" *ngIf="order?.status == 'pending'">
+    <ion-label class="ion-text-wrap ion-text-start" color="primary">
+      Esperando confirmación
+    </ion-label>
+  </ion-item>
+
+  <ion-list>
+    <ion-item class="restaurant" lines="full">
+      @if(order.store) {
+      <ion-thumbnail slot="start">
+        <img [src]="order.store.image_url" />
+      </ion-thumbnail>
+      <ion-label>
+        {{order.store.name}}
+        <p class="ion-text-wrap">
+          <ion-text>{{order.store.address}}</ion-text>
+        </p>
+      </ion-label>
+      }
+
+      @if(order.store) {
+      <div slot="end">
+        <app-rating [readonly]="true" [initialRating]="order.store.rating" [size]="'0.7rem'" [padding]="'0 1px'">
+        </app-rating>
+        <ion-chip color="success">{{ order.order_type == "pickup" ? "Recoger en tienda" : "A domicilio" }}</ion-chip>
+      </div>
+      }
+
+    </ion-item>
+
+  </ion-list>
+
+  <ion-list-header>
+    <ion-label color="primary">Detalles de la factura</ion-label>
+  </ion-list-header>
+
+  <ion-card>
+
+    <ion-grid>
+
+      <div class="items">
+        <ion-row *ngFor="let item of order?.cart">
+
+          <ion-col size="7">
+            {{item?.name}} ({{item?.quantity}})
+          </ion-col>
+          <ion-col size="4" class="ion-text-end">{{ currency }}{{ item?.total_price }}</ion-col>
+          <ion-row>
+            @for(side of item.sides; track side) {
+            <ion-col size="12">
+              <ion-list>
+                <ion-list-header style="font-size: 1rem;">
+                  {{side.name}}
+                  <ion-label>{{side.description}}</ion-label>
+                </ion-list-header>
+                @for(option of side.options; track option) {
+                <ion-item style="font-size: 0.7rem;">
+                  <ion-label>{{option.name}} ({{option?.quantity}})</ion-label>
+                  <ion-label slot="end">{{option.price | currency: 'USD': 'symbol':'1.2-2'}}</ion-label>
+                </ion-item>
+                }
+              </ion-list>
+            </ion-col>
+            }
+          </ion-row>
+        </ion-row>
+      </div>
+
+      <div class="dashedBorderTop">
+        <ion-row color="dark" class="borderBottomSmall">
+          <ion-col size="8">
+            {{order.discount > 0 ? "Precio base" : "Subtotal"}}
+          </ion-col>
+          <ion-col size="4" class="ion-text-end">{{currency}}{{order.subtotal | number: '0.2-2'}}</ion-col>
+        </ion-row>
+        <ion-row color="dark" class="borderBottomSmall" *ngIf="order.discount > 0">
+          <ion-col size="8">
+            Descuento
+          </ion-col>
+          <ion-col size="4" class="ion-text-end" style="color: forestgreen;">- {{currency}}{{order.discount | number: '0.2-2'}}</ion-col>
+        </ion-row>
+        <ion-row color="dark" class="borderBottomSmall" *ngIf="order.discount > 0">
+          <ion-col size="8">
+            Subtotal
+          </ion-col>
+          <ion-col size="4" class="ion-text-end">{{currency}}{{order.subtotal - order.discount | number: '0.2-2'}}</ion-col>
+        </ion-row>
+        <ion-row color="dark" class="borderBottomSmall">
+          <ion-col size="8">
+            Impuestos
+          </ion-col>
+          <ion-col size="4" class="ion-text-end">{{currency}}{{order.tax | number: '0.2-2'}}</ion-col>
+        </ion-row>
+        @if(order.order_type == 'delivery') {<ion-row color="dark" class="borderBottomSmall">
+          <ion-col size="8">
+            Costo de envío
+          </ion-col>
+          <ion-col size="4" class="ion-text-end">{{currency}}{{shippingCost | number: '0.2-2'}}</ion-col>
+        </ion-row>}
+        <ion-row color="dark">
+          <ion-col size="8">
+            Total
+          </ion-col>
+          <ion-col size="4" class="ion-text-end" style="font-weight: bold;">{{currency}}{{order.total | number:
+            '0.2-2'}}</ion-col>
+        </ion-row>
+      </div>
+
+      <ion-row color="dark">
+        <ion-col size="6">
+          <!-- Pay via {{order?.payment_mode}} -->
+        </ion-col>
+        <ion-col size="6" class="ion-text-end">
+          <b>
+            <ion-text color="dark">
+              <!-- <span class="total">Bill Total</span> {{currency}}{{order?.grandTotal}} -->
+            </ion-text>
+          </b>
+        </ion-col>
+      </ion-row>
+
+    </ion-grid>
+
+  </ion-card>
+  <ion-card *ngIf="order.status === 'completed' && !order.rated">
+    <ion-card-header>
+      <ion-card-title>Califica tu orden</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-label>Calificación:</ion-label>
+      <app-rating [initialRating]="rating" (ratingChange)="rating = $event">
+      </app-rating>
+
+      <ion-textarea [(ngModel)]="comment" placeholder="Comentario (opcional)">
+      </ion-textarea>
+
+      <ion-button expand="block" color="primary" (click)="submitRating()">
+        Enviar calificación
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="order.rated && order.status === 'completed'">
+    <ion-card-content>
+      <ion-text color="success">Gracias por calificar tu orden.</ion-text>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
+
+<ion-footer [class]="checkClass()">
+
+  <ion-toolbar>
+
+    <ion-row>
+
+      <ion-col size="12">
+        <ion-item lines="none">
+          <ion-label>
+            <ion-text color="success" style="font-size: 1.5rem;">{{currency}}{{order.total | number:
+              '0.2-2'}}</ion-text>
+            <p class="time">{{ order.created_at | date: 'yyy-MM-dd HH:mm:ss' }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-col>
+
+      <ion-col *ngIf="order?.status == 'Created'" size="6" class="ion-no-padding ion-text-center"
+        (click)="changeStatus('Cancelled')">
+        <ion-button expand="block" color="danger">
+          <ion-icon slot="start" name="ban"></ion-icon>
+          CANCEL
+        </ion-button>
+      </ion-col>
+
+      <ion-col *ngIf="
+        order?.status == 'Delivered' 
+        || 
+        order?.status == 'Cancelled' 
+        || 
+        order?.status == 'Rejected'
+        " [style.background]="getBgColor(order.status!)" size="6" class="ion-no-padding ion-text-center right">
+        <ion-button fill="clear" expand="block" color="white">
+          {{order.status}}
+          <ion-icon slot="start" [name]="order.status == 'Delivered' ? 'checkmark-circle' : 'close-circle'"></ion-icon>
+        </ion-button>
+      </ion-col>
+
+    </ion-row>
+
+  </ion-toolbar>
+
+
+</ion-footer>

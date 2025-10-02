@@ -1,0 +1,121 @@
+
+<ion-card>
+
+    <form [formGroup]="form">
+
+    <ion-item lines="none" class="ion-margin-bottom">
+      <ion-input 
+        formControlName="name" 
+        label=""
+        type="text" 
+        placeholder="Nombre"
+        errorText="* Por favor, ingrese su nombre">
+      </ion-input>
+    </ion-item>
+
+    <ion-item lines="none" class="ion-margin-bottom">
+      <ion-input 
+        formControlName="lastName" 
+        label=""
+        type="text" 
+        placeholder="Apellido"
+        errorText="* Por favor, ingrese su apellido">
+      </ion-input>
+    </ion-item>
+  
+    <ion-item lines="none" class="ion-margin-bottom">
+      <ion-input 
+        formControlName="email" 
+        label=""
+        type="text" 
+        placeholder="Correo electrónico"
+        [errorText]="form.get('email')!.hasError('email') ? '* Por favor ingrese un correo electrónico válido' : '* Por favor ingrese su correo electrónico'">
+      </ion-input>
+    </ion-item>
+    
+    <ion-item lines="none" class="ion-margin-bottom">
+      <ion-label position="start">+507</ion-label>
+      <ion-input 
+        formControlName="phone" 
+        label=""
+        type="tel" 
+        placeholder="Número de teléfono" 
+        minlength="8" 
+        maxlength="8"
+        [errorText]="(form.get('phone')!.hasError('minlength') || form.get('phone')!.hasError('maxlength')) ? '* Por favor, ingresa un número válido' : '* Por favor, ingresa su número de teléfono'">
+      </ion-input>
+    </ion-item>
+    
+    <ion-item lines="none" class="ion-margin-bottom">
+      <ion-icon 
+        [name]="type ? 'eye' : 'eye-off'" 
+        slot="end" 
+        color="dark" 
+        (click)="changeType()">
+      </ion-icon>
+      <ion-input 
+        label=""
+        formControlName="password" 
+        [type]="type ? 'password' : 'text'" 
+        placeholder="Contraseña"
+        minlength="8"
+        [errorText]="form.get('password')!.hasError('minlength') ? '* La contraseña debe tener por lo menos 8 caracteres' : '* Por favor, ingrese su contraseña'">
+      </ion-input>
+    </ion-item>
+
+    <ion-item lines="none" class="ion-margin-bottom">
+      <ion-icon 
+        [name]="type1 ? 'eye' : 'eye-off'" 
+        slot="end" 
+        color="dark" 
+        (click)="changeType1()">
+      </ion-icon>
+      <ion-input 
+        label=""
+        formControlName="c_password" 
+        [type]="type1 ? 'password' : 'text'" 
+        placeholder="Confirme contraseña"
+        minlength="8"
+        [errorText]="form.get('password')!.hasError('minlength') ? '* La contraseña debe tener por lo menos 8 caracteres' : '* Por favor, ingrese su contraseña'">
+      </ion-input>
+    </ion-item>
+
+  </form>
+
+    <div class="ion-margin-horizontal">
+      <ion-button
+      *ngIf="!isLoading"
+        size="large" 
+        expand="block" 
+        shape="round" 
+        color="primary"
+        (click)="onSubmit()">
+        <ion-text>Registrarse</ion-text>
+      </ion-button>
+    
+      <ion-button 
+        *ngIf="isLoading"
+        class="ion-margin-horizontal"
+        size="large" 
+        expand="block" 
+        shape="round" 
+        color="primary" 
+        [disabled]="!form.valid || (form.get('c_password')!.value != form.get('password')!.value)">
+        <ion-spinner name="crescent"></ion-spinner>
+      </ion-button>
+    </div>
+    
+  </ion-card>
+  
+
+
+
+<!-- <p class="ion-text-center">
+  <ion-text color="medium">OR</ion-text>
+</p>
+
+<p class="ion-text-center">
+  <ion-icon name="logo-facebook" color="tertiary"></ion-icon>
+  <ion-icon name="logo-twitter" color="secondary"></ion-icon>
+  <ion-icon name="logo-google" color="danger"></ion-icon>
+</p> -->

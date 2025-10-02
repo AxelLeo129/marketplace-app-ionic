@@ -1,0 +1,64 @@
+.md {
+    ion-toolbar {
+        ion-item {
+            p {
+                margin-left: 4px;
+            }
+        }
+    }
+}
+
+ion-header {
+    ion-toolbar {
+        ion-item {
+            --padding-start: 8px;
+            ion-label {
+                font-size: 1.1rem;
+                p {
+                    font-size: 0.82rem;
+                    font-weight: 450;
+                }
+                ion-icon[name="navigate"] {
+                    margin-right: 2px;
+                    font-size: 1.5rem;
+                    vertical-align: bottom;
+                }
+                ion-icon[name="chevron-down-outline"] {
+                    margin-left: 2px;
+                    font-size: 0.9rem;
+                    vertical-align: middle;
+                } 
+            }
+        }
+    }
+}
+
+.md {
+    div.search {
+        margin-top: 5px !important;
+        margin-bottom: 10px !important;
+    }
+}
+
+ion-content {
+    
+    div.search {
+        margin: 0 12px 0 12px;
+    }
+    
+    ion-label {
+        h4 {
+            font-size: 1.2rem;
+        }    
+        p {
+            font-size: 0.7rem;
+        }
+    }
+    
+    div.favorite {
+        ion-card {
+            box-shadow: none !important;
+            width: 100%;            
+        }
+    }
+}

@@ -1,0 +1,151 @@
+ion-item {
+  margin-bottom: 3vh;
+
+  ion-label {
+    div.dotCircle {
+      width: 21px;
+    }
+
+    ion-text {
+      font-size: 1rem !important;
+      font-weight: bold;
+    }
+
+    p {
+      margin-top: 5px;
+      font-size: 0.8rem !important;
+    }
+  }
+
+  div[slot="end"] {
+    position: relative;
+    height: 14vh;
+    width: 15vh;
+
+    ion-thumbnail {
+      height: 12vh;
+      width: 100%;
+
+      img {
+        border-radius: 10px;
+        height: 100%;
+        width: 100%;
+      }
+    }
+
+    ion-row {
+      width: 10vh;
+      border: 1px solid var(--ion-color-medium);
+      border-radius: 5px;
+      font-weight: 450;
+      background: var(--ion-color-white);
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.8vh 0.5vh;
+
+      ion-col {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+
+        ion-text {
+          font-size: 1rem;
+          font-weight: 600;
+        }
+
+        ion-icon {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+}
+
+.img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .overlay {
+    position: absolute;
+    content: '';
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+  }
+}
+
+.desactivado {
+  ion-label {
+
+    ion-text,
+    p {
+      color: var(--ion-color-medium);
+      opacity: 0.8;
+    }
+  }
+
+  .overlay {
+    opacity: 0.5;
+  }
+}
+
+.icon-button {
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 0 8px;
+  color: var(--ion-color-success);
+  cursor: pointer;
+}
+
+.quantity {
+  font-size: 16px;
+  font-weight: bold;
+  color: var(--ion-color-primary);
+  margin: 0 6px;
+}
+
+.add-button {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  border-radius: 20px;
+  padding: 2px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  cursor: pointer;
+}
+
+.quantity-container {
+  border-radius: 12px !important;
+  border: none;
+  padding: 2px;
+}
+
+.add { 
+  font-size: 14px !important; 
+  font-weight: 400 !important;
+}

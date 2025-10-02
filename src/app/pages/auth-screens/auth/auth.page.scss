@@ -1,0 +1,49 @@
+ion-content {
+    // Fondo con gradiente desde azul (primario) a verde (secundario)
+    --background: linear-gradient(to bottom, var(--ion-color-primary), var(--ion-color-primary), var(--ion-color-secondary-tint), var(--ion-color-primary-contrast), var(--ion-color-primary-contrast));
+  
+    div.logo {
+      margin-top: 5vh;
+      margin-bottom: 8vh;
+  
+      ion-avatar {
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        height: 15vh;
+        width: 15vh;
+  
+        img {
+          height: 100%;
+          width: 100%;
+        }
+      }
+    }
+  
+    div.seg {
+      margin: 0 6vh;
+  
+      ion-segment {
+        --background: transparent;
+        border-radius: 10px;
+        --margin-top: 5px;
+        --margin-bottom: 5px;
+  
+        ion-segment-button {
+          --background-checked: var(--ion-color-primary);
+          --indicator-color: var(--ion-color-primary);
+          --border-radius: 10px;
+          --color: var(--ion-color-secondary-tint); // verde más suave para no seleccionado
+          --color-checked: var(--ion-color-primary-contrast); // blanco para seleccionado
+        }
+      }
+    }
+  
+    // Descomenta si decides volver a usar ion-card con nuevo estilo
+    /*
+    ion-card {
+      margin: 5vh 4vh 0 4vh;
+      border-radius: 20px;
+      background: #ffffffcc; // fondo blanco semitransparente opcional
+    }
+    */
+  }
+  

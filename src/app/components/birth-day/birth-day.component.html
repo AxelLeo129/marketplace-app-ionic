@@ -1,0 +1,25 @@
+<ion-header class="ion-no-border">
+    <ion-toolbar color="white">
+        <ion-item lines="none">
+            <ion-label>
+                <ion-text>
+                    <ion-icon name="calendar" color="primary"></ion-icon>
+                    <ion-text>Fecha de nacimiento</ion-text>
+                </ion-text>
+            </ion-label>
+        </ion-item>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+    <ion-list>
+        <ion-item>
+            <ion-text>Por favor, selecciona tu fecha de nacimiento</ion-text>
+        </ion-item>
+        <ion-item>
+            <ion-datetime #datePicker presentation="date" [max]="maxDate"></ion-datetime>
+        </ion-item>
+        <ion-item>
+            <ion-button (click)="submit()" slot="end" expand="full" color="primary">Guardar</ion-button>
+        </ion-item>
+    </ion-list>
+</ion-content>

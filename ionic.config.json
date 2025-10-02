@@ -1,0 +1,7 @@
+{
+  "name": "maza-eats-customer-ngmodule-ui",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

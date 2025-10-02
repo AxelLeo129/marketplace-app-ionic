@@ -1,0 +1,62 @@
+<ion-card>
+
+  <form [formGroup]="form"> 
+  
+    <ion-item lines="none" class="ion-margin-bottom">
+      <ion-input 
+        label=""
+        placeholder="Correo electrónico"
+        formControlName="email" 
+        type="email"
+        errorText="* Ingresa un correo electrónico válido">
+      </ion-input>
+    </ion-item>
+  
+    <ion-item lines="none">
+      <ion-icon 
+        [name]="type ? 'eye' : 'eye-off'" 
+        slot="end" 
+        color="dark" 
+        (click)="changeType()">
+      </ion-icon>
+      <ion-input 
+        label=""
+        formControlName="password" 
+        [type]="type ? 'password' : 'text'" 
+        placeholder="Contraseña"
+        errorText="* Por favor, ingresa tu contraseña">
+      </ion-input>
+    </ion-item>
+  
+  </form>
+  
+  <p class="ion-text-right ion-margin-horizontal">
+    <ion-text color="medium" (click)="forgotPassword()">¿Olvidaste tu contraseña?</ion-text>
+  </p>
+  
+  <div class="submit_button ion-margin-horizontal">
+    <ion-button
+      *ngIf="!isLogin"
+      class="ion-margin-horizontal"
+      size="large" 
+      expand="block" 
+      shape="round" 
+      color="primary"
+      [strong]="true"
+      (click)="onSubmit()">
+      <ion-text>Iniciar sesión</ion-text>
+    </ion-button>
+  
+    <ion-button 
+      *ngIf="isLogin"
+      class="ion-margin-horizontal"
+      size="large" 
+      expand="block" 
+      shape="round" 
+      color="primary" 
+      [disabled]="!form.valid">
+      <ion-spinner name="circles"></ion-spinner>
+    </ion-button>
+  </div>
+    
+</ion-card>
