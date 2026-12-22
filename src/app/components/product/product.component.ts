@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from "@angular/core";
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from "@angular/core";
 import { Strings } from "src/app/enum/strings.enum";
 import { Product } from "src/app/interfaces/product.interface";
 
@@ -11,6 +11,7 @@ import { Product } from "src/app/interfaces/product.interface";
     selector: 'app-product',
     templateUrl: './product.component.html',
     styleUrls: ['./product.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false,
 })
 export class ProductComponent {

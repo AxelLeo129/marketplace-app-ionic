@@ -1,6 +1,6 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NavController } from '@ionic/angular';
+import { NavController } from '@ionic/angular/lazy';
 import { Strings } from 'src/app/enum/strings.enum';
 import { Order } from 'src/app/models/order.model';
 import { GeneralService } from 'src/app/services/general.service';
@@ -10,6 +10,7 @@ import { GlobalService } from 'src/app/services/global/global.service';
   selector: 'app-order-detail',
   templateUrl: './order-detail.page.html',
   styleUrls: ['./order-detail.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class OrderDetailPage implements OnInit, OnDestroy {

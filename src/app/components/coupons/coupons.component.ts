@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Strings } from 'src/app/enum/strings.enum';
 import { Coupon } from 'src/app/interfaces/coupon.interface';
@@ -8,6 +8,7 @@ import { GeneralService } from 'src/app/services/general.service';
   selector: 'app-coupons',
   templateUrl: './coupons.component.html',
   styleUrls: ['./coupons.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CouponsComponent implements OnInit {

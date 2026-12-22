@@ -1,5 +1,5 @@
-import { Component } from '@angular/core';
-import { Platform } from '@ionic/angular';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Platform } from '@ionic/angular/lazy';
 import { GlobalService } from './services/global/global.service';
 import { register } from 'swiper/element/bundle';
 import {
@@ -18,6 +18,7 @@ register();
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AppComponent {

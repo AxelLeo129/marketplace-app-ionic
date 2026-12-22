@@ -19,7 +19,7 @@
   </ion-col>
   <ion-col size="3" class="ion-text-right">
     <ion-text color="dark">
-      {{currency}}{{(item?.price! * item?.quantity!) | number: '0.2-2'}}
+      {{currency}}{{($safeNavigationMigration(item?.price)! * $safeNavigationMigration(item?.quantity)!) | number: '0.2-2'}}
     </ion-text>
   </ion-col>
 </ion-row>

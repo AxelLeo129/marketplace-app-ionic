@@ -1,28 +1,33 @@
-<ion-item [ngClass]="!item.enabled ? 'desactivado' : ''" (click)="navigateToDetails()">
-
-  <ion-label class="ion-text-wrap">    
+<ion-item
+  [ngClass]="!item.enabled ? 'desactivado' : ''"
+  (click)="navigateToDetails()"
+>
+  <ion-label class="ion-text-wrap">
     <ion-text>
       {{ item.name }}
     </ion-text>
     <p>{{ item.description }}</p>
     <ion-text>
-      <p>{{ currency }}{{ item.price | number: '0.2-2' }}</p>
+      <p>{{ currency }}{{ item.price | number : "0.2-2" }}</p>
     </ion-text>
   </ion-label>
 
   <div slot="end">
     <ion-thumbnail>
       <div class="img-wrapper">
-        <img *ngIf="item?.thumbnail" [src]="item.thumbnail" />
+        @if (item?.thumbnail) {
+        <img [src]="item.thumbnail" />
+        }
         <div class="overlay"></div>
       </div>
     </ion-thumbnail>
 
-    <ion-row *ngIf="(!item.quantity || item.quantity! <= 0) && item.enabled" class="quantity-container">
+    @if ((!item.quantity || item.quantity! <= 0) && item.enabled) {
+    <ion-row class="quantity-container">
       <ion-col size="12" class="ion-text-center">
         <ion-text class="add" color="success">Agregar</ion-text>
       </ion-col>
     </ion-row>
+    }
   </div>
-
 </ion-item>

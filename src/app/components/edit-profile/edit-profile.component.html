@@ -13,45 +13,66 @@
 <ion-content>
   <form #f="ngForm" (ngSubmit)="onSubmit(f)">
     <ion-list class="ion-padding-horizontal ion-margin-bottom">
-
       <ion-item class="ion-margin-vertical">
         <!-- <ion-label position="floating">PHONE NUMBER</ion-label> -->
-        <ion-input 
+        <ion-input
           label="NÚMERO DE TELÉFONO"
           labelPlacement="floating"
           #phoneInput
-          type="tel" 
-          minlength="10" 
+          type="tel"
+          minlength="10"
           maxlength="10"
           required
           name="phone"
-          [ngModel]="profile?.phone"
-          #phone="ngModel">
+          [ngModel]="$safeNavigationMigration(profile?.phone)"
+          #phone="ngModel"
+        >
         </ion-input>
-        <ion-icon *ngIf="phone.valid" name="checkmark-outline" slot="end" color="primary"></ion-icon>
+        @if (phone.valid) {
+        <ion-icon
+          name="checkmark-outline"
+          slot="end"
+          color="primary"
+        ></ion-icon>
+        }
       </ion-item>
 
       <ion-item>
         <!-- <ion-label position="floating">EMAIL ADDRESS</ion-label> -->
-        <ion-input 
+        <ion-input
           label="CORREO ELECTRÓNICO"
           labelPlacement="floating"
           type="email"
           required
           name="email"
-          [ngModel]="profile?.email"
-          #email="ngModel">
+          [ngModel]="$safeNavigationMigration(profile?.email)"
+          #email="ngModel"
+        >
         </ion-input>
-        <ion-icon *ngIf="email.valid" name="checkmark-outline" slot="end" color="primary"></ion-icon>
+        @if (email.valid) {
+        <ion-icon
+          name="checkmark-outline"
+          slot="end"
+          color="primary"
+        ></ion-icon>
+        }
       </ion-item>
-
     </ion-list>
 
     <div class="ion-padding-horizontal ion-text-center">
-      <ion-button *ngIf="!isSubmitted" expand="block" type="submit" color="primary" [disabled]="!f.valid">ACTUALIZAR</ion-button>
-      <ion-button *ngIf="isSubmitted" color="primary" [disabled]="!f.valid">
+      @if (!isSubmitted) {
+      <ion-button
+        expand="block"
+        type="submit"
+        color="primary"
+        [disabled]="!f.valid"
+        >ACTUALIZAR</ion-button
+      >
+      } @if (isSubmitted) {
+      <ion-button color="primary" [disabled]="!f.valid">
         <ion-spinner name="crescent"></ion-spinner>
       </ion-button>
+      }
     </div>
   </form>
 </ion-content>

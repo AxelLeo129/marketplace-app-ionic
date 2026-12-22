@@ -1,5 +1,5 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
-import { IonModal } from '@ionic/angular';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { IonModal } from '@ionic/angular/lazy';
 import { GeneralService } from 'src/app/services/general.service';
 //import { AuthService } from 'src/app/services/auth/auth.service';
 import { GlobalService } from 'src/app/services/global/global.service';
@@ -9,6 +9,7 @@ import { StorageService } from 'src/app/services/storage/storage.service';
   selector: 'app-auth',
   templateUrl: './auth.page.html',
   styleUrls: ['./auth.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AuthPage implements OnInit {

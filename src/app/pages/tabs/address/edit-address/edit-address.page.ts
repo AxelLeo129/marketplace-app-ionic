@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { NavController } from '@ionic/angular';
+import { NavController } from '@ionic/angular/lazy';
 import { GlobalService } from 'src/app/services/global/global.service';
 import { Address } from 'src/app/models/address.model';
 import { StorageService } from 'src/app/services/storage/storage.service';
@@ -24,6 +24,7 @@ import { ActivatedRoute } from '@angular/router';
   selector: 'app-edit-address',
   templateUrl: './edit-address.page.html',
   styleUrls: ['./edit-address.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class EditAddressPage {

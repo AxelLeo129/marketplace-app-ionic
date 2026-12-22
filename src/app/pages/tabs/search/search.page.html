@@ -1,45 +1,56 @@
 <ion-header>
   <ion-toolbar>
-    <ion-searchbar animated="true" debounce="800" #searchInput inputmode="search"
-      (ionInput)="onSearchChange($event)"></ion-searchbar>
+    <ion-searchbar
+      animated="true"
+      debounce="800"
+      #searchInput
+      inputmode="search"
+      (ionInput)="onSearchChange($event)"
+    ></ion-searchbar>
   </ion-toolbar>
 </ion-header>
 
 <ion-content>
-
-  <app-loading-restaurant *ngIf="isLoading"></app-loading-restaurant>
-
-  <app-empty-screen *ngIf="!isLoading && ((products?.length == 0 && restaurants.length == 0) || query?.length == 0)"
-    [model]="model"></app-empty-screen>
-
-  <ion-list *ngIf="!isLoading && products.length > 0">
+  @if (isLoading) {
+  <app-loading-restaurant></app-loading-restaurant>
+  } @if (!isLoading && ((products?.length == 0 && restaurants.length == 0) ||
+  query?.length == 0)) {
+  <app-empty-screen [model]="model"></app-empty-screen>
+  } @if (!isLoading && products.length > 0) {
+  <ion-list>
     <ion-list-header>
       <ion-label>
         <h4>Resultados de productos para "{{query}}"</h4>
       </ion-label>
     </ion-list-header>
-    <app-product *ngFor="let product of products" [product]="product"
-      [routerLink]="['/', 'tabs', 'product-details', product.store_id, product.product_id]"></app-product>
-
+    @for (product of products; track product) {
+    <app-product
+      [product]="product"
+      [routerLink]="['/', 'tabs', 'product-details', product.store_id, product.product_id]"
+    ></app-product>
+    }
     <!-- <ion-infinite-scroll threshold="100px" (ionInfinite)="loadMoreProducts($event)">
       <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Cargando más productos...">
       </ion-infinite-scroll-content>
     </ion-infinite-scroll> -->
   </ion-list>
-
-  <ion-list *ngIf="!isLoading && restaurants.length > 0">
+  } @if (!isLoading && restaurants.length > 0) {
+  <ion-list>
     <ion-list-header>
       <ion-label>
         <h4>Resultados de tiendas para "{{query}}"</h4>
       </ion-label>
     </ion-list-header>
-    <app-restaurant *ngFor="let restaurant of restaurants" [restaurant]="restaurant"
-      [routerLink]="['/', 'tabs', 'restaurants', restaurant._id]"></app-restaurant>
-
+    @for (restaurant of restaurants; track restaurant) {
+    <app-restaurant
+      [restaurant]="restaurant"
+      [routerLink]="['/', 'tabs', 'restaurants', restaurant._id]"
+    ></app-restaurant>
+    }
     <!-- <ion-infinite-scroll threshold="100px" (ionInfinite)="loadMoreRestaurants($event)">
-      <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Cargando más tiendas...">
-      </ion-infinite-scroll-content>
-    </ion-infinite-scroll> -->
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Cargando más tiendas...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll> -->
   </ion-list>
-
+  }
 </ion-content>

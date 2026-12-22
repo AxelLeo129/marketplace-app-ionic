@@ -1,8 +1,8 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { GlobalService } from 'src/app/services/global/global.service';
 import { Product } from 'src/app/interfaces/product.interface';
 import { GeneralService } from 'src/app/services/general.service';
-import { NavController } from '@ionic/angular';
+import { NavController } from '@ionic/angular/lazy';
 
 /**
  * Página de búsqueda de productos y restaurantes.
@@ -13,6 +13,7 @@ import { NavController } from '@ionic/angular';
   selector: 'app-search',
   templateUrl: './search.page.html',
   styleUrls: ['./search.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SearchPage {

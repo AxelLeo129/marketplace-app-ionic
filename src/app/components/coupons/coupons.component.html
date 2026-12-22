@@ -10,123 +10,151 @@
 </ion-header>
 
 <ion-content [fullscreen]="true" color="light">
-
-  <form [formGroup]="couponForm" (ngSubmit)="applyCouponCode()" class="ion-padding">
+  <form
+    [formGroup]="couponForm"
+    (ngSubmit)="applyCouponCode()"
+    class="ion-padding"
+  >
     <ion-item>
       <ion-label position="floating">Código de cupón</ion-label>
-      <ion-input formControlName="code" autocapitalize="characters" (ionInput)="onCouponInput($event)"></ion-input>
+      <ion-input
+        formControlName="code"
+        autocapitalize="characters"
+        (ionInput)="onCouponInput($event)"
+      ></ion-input>
     </ion-item>
 
-    <ion-text color="danger" *ngIf="couponForm.get('code')?.invalid && couponForm.get('code')?.touched">
-      <p *ngIf="couponForm.get('code')?.errors?.['required']">Campo obligatorio.</p>
-      <p *ngIf="couponForm.get('code')?.errors?.['pattern']">Solo letras y números en mayúsculas.</p>
+    @if (couponForm.get('code')?.invalid && couponForm.get('code')?.touched) {
+    <ion-text color="danger">
+      @if (couponForm.get('code')?.errors?.['required']) {
+      <p>Campo obligatorio.</p>
+      } @if (couponForm.get('code')?.errors?.['pattern']) {
+      <p>Solo letras y números en mayúsculas.</p>
+      }
     </ion-text>
+    }
 
-    <ion-button type="submit" expand="block" [disabled]="couponForm.invalid || isSubmitting" color="primary">
-      {{ isSubmitting ? 'Verificando...' : 'Aplicar cupón' }}
+    <ion-button
+      type="submit"
+      expand="block"
+      [disabled]="couponForm.invalid || isSubmitting"
+      color="primary"
+    >
+      {{ isSubmitting ? "Verificando..." : "Aplicar cupón" }}
     </ion-button>
   </form>
 
-  <div *ngIf="isLoading" class="ion-text-center alignSpinner">
+  @if (isLoading) {
+  <div class="ion-text-center alignSpinner">
     <ion-spinner name="crescent" color="primary"></ion-spinner>
   </div>
-
-  <app-empty-screen *ngIf="!isLoading && coupons?.length == 0" [model]="model"></app-empty-screen>
-
-  <ng-container *ngIf="!isLoading && coupons?.length! > 0">
-    <div *ngFor="let coupon of coupons; let i = index" class="ion-margin" [ngClass]="{'coupon': more[i]}">
-
-      <!-- Omitir cupones deshabilitados o vencidos -->
-      <ng-container>
-
-        <ion-card>
-
-          <ion-row>
-            <ion-col size="1" class="ion-text-center offer amtSaved">
-              <ion-label color="white">
-                <strong>
-                  {{
-                  coupon.type === 'percentage'
-                  ? coupon.value + '% DESCUENTO'
-                  : currency + coupon.value + ' DE DESCUENTO'
-                  }}
-                </strong>
-              </ion-label>
-              <div class="circle1"></div>
-              <div class="circle2"></div>
-              <div class="circle3"></div>
-              <div class="circle4"></div>
-            </ion-col>
-
-            <ion-col size="11">
-              <ion-item lines="none" class="dashedBorderBottom">
-                <ion-label>
-                  {{ coupon?.code }}
-                  <p>
-                    <ion-text color="success">
-                      {{
-                      coupon.type === 'percentage'
-                      ? ('Ahorra ' + coupon.value + '% en este pedido')
-                      : ('Ahorra ' + currency + coupon.value + ' en este pedido')
-                      }}
-                    </ion-text>
-                  </p>
-                </ion-label>
-                <ion-button fill="clear" slot="end" color="primary" [strong]="true" (click)="closeModal(coupon)">
-                  APLICAR
-                </ion-button>
-              </ion-item>
-
-              <ion-row class="ion-margin-top" style="margin-bottom: 1vh;">
-                <ion-col size="12">
-                  <div>
+  } @if (!isLoading && coupons?.length == 0) {
+  <app-empty-screen [model]="model"></app-empty-screen>
+  } @if (!isLoading && coupons?.length! > 0) { @for (coupon of coupons; track
+  coupon; let i = $index) {
+  <div class="ion-margin" [ngClass]="{ coupon: more[i] }">
+    <!-- Omitir cupones deshabilitados o vencidos -->
+    <ng-container>
+      <ion-card>
+        <ion-row>
+          <ion-col size="1" class="ion-text-center offer amtSaved">
+            <ion-label color="white">
+              <strong>
+                {{
+                  coupon.type === "percentage"
+                    ? coupon.value + "% DESCUENTO"
+                    : currency + coupon.value + " DE DESCUENTO"
+                }}
+              </strong>
+            </ion-label>
+            <div class="circle1"></div>
+            <div class="circle2"></div>
+            <div class="circle3"></div>
+            <div class="circle4"></div>
+          </ion-col>
+          <ion-col size="11">
+            <ion-item lines="none" class="dashedBorderBottom">
+              <ion-label>
+                {{ coupon?.code }}
+                <p>
+                  <ion-text color="success">
                     {{
-                    coupon.min_order_value
-                    ? 'Válido en pedidos mayores a ' + currency + coupon.min_order_value
-                    : 'Válido en todos los pedidos'
-                    }}.
-                    {{
-                    coupon.type === 'percentage' && coupon.max_discount
-                    ? ' Descuento máximo: ' + currency + coupon.max_discount
-                    : ''
+                      coupon.type === "percentage"
+                        ? "Ahorra " + coupon.value + "% en este pedido"
+                        : "Ahorra " +
+                          currency +
+                          coupon.value +
+                          " en este pedido"
                     }}
-                  </div>
-                </ion-col>
-
-                <ion-col size="12" class="more">
-                  <ion-button fill="clear" size="small" (click)="more[i] = !more[i]">
-                    <ion-icon [name]="more[i] ? 'remove' : 'add'" slot="start"></ion-icon>
-                    {{ more[i] ? 'MENOS' : 'MÁS' }}
-                  </ion-button>
-                </ion-col>
-              </ion-row>
-            </ion-col>
-          </ion-row>
-
-        </ion-card>
-
-        <!-- Detalles opcionales -->
-        <ion-row *ngIf="more[i]" class="ion-margin-horizontal terms">
-          <ion-col size="12">
-            <ion-label color="dark">Detalles</ion-label>
-
-            <ion-row *ngIf="coupon?.end_date">
-              <ion-col size="1">
-                <li></li>
+                  </ion-text>
+                </p>
+              </ion-label>
+              <ion-button
+                fill="clear"
+                slot="end"
+                color="primary"
+                [strong]="true"
+                (click)="closeModal(coupon)"
+              >
+                APLICAR
+              </ion-button>
+            </ion-item>
+            <ion-row class="ion-margin-top" style="margin-bottom: 1vh">
+              <ion-col size="12">
+                <div>
+                  {{
+                    coupon.min_order_value
+                      ? "Válido en pedidos mayores a " +
+                        currency +
+                        coupon.min_order_value
+                      : "Válido en todos los pedidos"
+                  }}.
+                  {{
+                    coupon.type === "percentage" && coupon.max_discount
+                      ? " Descuento máximo: " + currency + coupon.max_discount
+                      : ""
+                  }}
+                </div>
               </ion-col>
-              <ion-col size="11">
-                <ion-text class="ion-text-justify">
-                  <strong>Fecha de finalización:</strong>
-                  {{ coupon.end_date | date:'longDate' }}
-                </ion-text>
+              <ion-col size="12" class="more">
+                <ion-button
+                  fill="clear"
+                  size="small"
+                  (click)="more[i] = !more[i]"
+                >
+                  <ion-icon
+                    [name]="more[i] ? 'remove' : 'add'"
+                    slot="start"
+                  ></ion-icon>
+                  {{ more[i] ? "MENOS" : "MÁS" }}
+                </ion-button>
               </ion-col>
             </ion-row>
-
           </ion-col>
         </ion-row>
-
-      </ng-container>
-    </div>
-  </ng-container>
-
+      </ion-card>
+      <!-- Detalles opcionales -->
+      @if (more[i]) {
+      <ion-row class="ion-margin-horizontal terms">
+        <ion-col size="12">
+          <ion-label color="dark">Detalles</ion-label>
+          @if (coupon?.end_date) {
+          <ion-row>
+            <ion-col size="1">
+              <li></li>
+            </ion-col>
+            <ion-col size="11">
+              <ion-text class="ion-text-justify">
+                <strong>Fecha de finalización:</strong>
+                {{ coupon.end_date | date : "longDate" }}
+              </ion-text>
+            </ion-col>
+          </ion-row>
+          }
+        </ion-col>
+      </ion-row>
+      }
+    </ng-container>
+  </div>
+  } }
 </ion-content>

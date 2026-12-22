@@ -1,6 +1,6 @@
-import { Component, OnInit } from "@angular/core";
+import { Component, OnInit, ChangeDetectionStrategy } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
-import { NavController } from "@ionic/angular";
+import { NavController } from "@ionic/angular/lazy";
 import { CartItem, CartSide } from "src/app/interfaces/cart.interface";
 import { Product, Side } from "src/app/interfaces/product.interface";
 import { CartService } from "src/app/services/cart/cart.service";
@@ -11,6 +11,7 @@ import { GlobalService } from "src/app/services/global/global.service";
   selector: 'app-product-details',
   templateUrl: './product-details.page.html',
   styleUrls: ['./product-details.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ProductDetailsPage implements OnInit {

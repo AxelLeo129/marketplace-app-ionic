@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { EditProfileComponent } from 'src/app/components/edit-profile/edit-profile.component';
 import { Order } from 'src/app/models/order.model';
 import { Subscription } from 'rxjs';
@@ -16,6 +16,7 @@ import { StorageService } from 'src/app/services/storage/storage.service';
   selector: 'app-account',
   templateUrl: './account.page.html',
   styleUrls: ['./account.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AccountPage implements OnInit, OnDestroy {

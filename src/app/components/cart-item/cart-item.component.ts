@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 import { Strings } from 'src/app/enum/strings.enum';
 import { CartItem } from 'src/app/interfaces/cart.interface';
 import { Item } from 'src/app/interfaces/item.interface';
@@ -7,6 +7,7 @@ import { Item } from 'src/app/interfaces/item.interface';
   selector: 'app-cart-item',
   templateUrl: './cart-item.component.html',
   styleUrls: ['./cart-item.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CartItemComponent implements OnInit {

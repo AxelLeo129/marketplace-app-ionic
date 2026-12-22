@@ -1,7 +1,7 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { IonModal } from '@ionic/angular';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { IonModal } from '@ionic/angular/lazy';
 import { ActivatedRoute, Router } from '@angular/router';
-import { NavController } from '@ionic/angular';
+import { NavController } from '@ionic/angular/lazy';
 import { Subscription } from 'rxjs';
 import { GlobalService } from 'src/app/services/global/global.service';
 import { Restaurant } from 'src/app/interfaces/restaurant.interface';
@@ -15,6 +15,7 @@ import { CartService } from 'src/app/services/cart/cart.service';
   selector: 'app-items',
   templateUrl: './items.page.html',
   styleUrls: ['./items.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ItemsPage implements OnInit, OnDestroy {

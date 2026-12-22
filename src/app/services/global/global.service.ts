@@ -1,9 +1,8 @@
 import { Injectable } from '@angular/core';
-import { ActionSheetController, AlertController, LoadingController, ModalController, ToastController, isPlatform } from '@ionic/angular';
+import { ActionSheetController, AlertController, LoadingController, ModalController, ToastController, isPlatform } from '@ionic/angular/lazy';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { Capacitor } from '@capacitor/core';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import { CallNumber } from 'capacitor-call-number';
 import { Router } from '@angular/router';
 import { StorageService } from '../storage/storage.service';
 import { Subject } from 'rxjs';
@@ -184,11 +183,12 @@ export class GlobalService {
     return false;
   }
 
-  async call(number: any) {
-    return CallNumber.call({ 
-      number, 
-      bypassAppChooser: this.checkPlatform('ios') ? true : false
-    });
+  /**
+   * Abre el marcador del teléfono con el número indicado.
+   * Un enlace `tel:` funciona en Android, iOS y web sin plugins.
+   */
+  async call(number: string) {
+    window.open(`tel:${number}`, '_system');
   }
 
   navigateByUrl(url: string, replaceUrl = true) {    

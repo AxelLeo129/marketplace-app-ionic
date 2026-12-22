@@ -1,5 +1,6 @@
 <ion-list>
-  <ion-item lines="none" *ngFor="let item of dummy">
+  @for (item of dummy; track item) {
+  <ion-item lines="none">
     <ion-thumbnail slot="start">
       <ion-skeleton-text animated></ion-skeleton-text>
     </ion-thumbnail>
@@ -9,4 +10,5 @@
       <p><ion-skeleton-text style="width: 60%"></ion-skeleton-text></p>
     </ion-label>
   </ion-item>
+  }
 </ion-list>

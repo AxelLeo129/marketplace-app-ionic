@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Address } from 'src/app/models/address.model';
 import { Subscription } from 'rxjs';
 import { GlobalService } from 'src/app/services/global/global.service';
@@ -11,6 +11,7 @@ import { User } from 'src/app/models/user.model';
   selector: 'app-address',
   templateUrl: './address.page.html',
   styleUrls: ['./address.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class AddressPage implements OnInit, OnDestroy {

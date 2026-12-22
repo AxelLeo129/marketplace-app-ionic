@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { User } from 'src/app/models/user.model';
 import { Order } from 'src/app/models/order.model';
 import { Subscription } from 'rxjs';
@@ -15,6 +15,7 @@ import { Strings } from 'src/app/enum/strings.enum';
   selector: 'app-payment-option',
   templateUrl: './payment-option.page.html',
   styleUrls: ['./payment-option.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PaymentOptionPage implements OnInit, OnDestroy {

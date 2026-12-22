@@ -3,45 +3,45 @@
     <ion-accordion value="first">
       <ion-item slot="header" lines="none" class="dashedBorderBottom">
         <ion-label>
-          <div style="display: flex; flex-direction: column;">
+          <div style="display: flex; flex-direction: column">
             <ion-note color="dark">
-              No. Orden: {{order?.order_number}}
+              No. Orden: {{ order?.order_number }}
             </ion-note>
-            <span>{{order?.store?.name}}</span>
+            <span>{{ order?.store?.name }}</span>
           </div>
           <ion-text>
             <p class="amt">
-              <b>
-                {{currency}}{{order?.total | number: '0.2-2' }}                
-              </b>
+              <b> {{ currency }}{{ $safeNavigationMigration(order?.total) | number : "0.2-2" }} </b>
             </p>
           </ion-text>
         </ion-label>
         <div class="info-right">
           <ion-note slot="end" color="dark" class="statusText">
-            <ion-chip color="success">{{ order?.order_type == "pickup" ? "Recoger en tienda" : "A domicilio"
-              }}</ion-chip>
+            <ion-chip color="success">{{
+              order?.order_type == "pickup"
+                ? "Recoger en tienda"
+                : "A domicilio"
+            }}</ion-chip>
           </ion-note>
           <ion-note slot="end" color="dark" class="statusText">
-            {{ orderStatus[ order?.status || 'pending' ] }}
+            {{ orderStatus[order?.status || "pending"] }}
           </ion-note>
         </div>
       </ion-item>
 
-
-
       <ion-item lines="none" slot="content" (click)="track()">
-        <ion-label>          
-          <ion-text *ngFor="let item of order?.cart">
-            <p class="item_qty">{{item?.name}} ({{item?.quantity}})</p>
+        <ion-label>
+          @for (item of order?.cart; track item) {
+          <ion-text>
+            <p class="item_qty">{{ item?.name }} ({{ item?.quantity }})</p>
           </ion-text>
+          }
           <p class="time">
-            {{order?.created_at | date: 'MMM d, y, h:mm a'}}
+            {{ $safeNavigationMigration(order?.created_at) | date : "MMM d, y, h:mm a" }}
             <ion-icon name="chevron-forward-circle-outline"></ion-icon>
-          </p>          
+          </p>
         </ion-label>
       </ion-item>
     </ion-accordion>
   </ion-card>
-
 </ion-accordion-group>

@@ -1,4 +1,4 @@
-import { Component, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Restaurant } from 'src/app/interfaces/restaurant.interface';
 import { Address } from 'src/app/models/address.model';
@@ -13,6 +13,7 @@ import { StorageService } from 'src/app/services/storage/storage.service';
   selector: 'app-search-location',
   templateUrl: './search-location.component.html',
   styleUrls: ['./search-location.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class SearchLocationComponent implements OnInit, OnDestroy {

@@ -1,7 +1,7 @@
 import { isAddress } from './../../../utils/utilities';
 import { GeneralService } from './../../../services/general.service';
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
-import { IonicSlides, ViewWillEnter } from '@ionic/angular';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { IonicSlides, ViewWillEnter } from '@ionic/angular/lazy';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 import { GlobalService } from 'src/app/services/global/global.service';
@@ -23,6 +23,7 @@ import { Capacitor } from '@capacitor/core';
   selector: 'app-home',
   templateUrl: './home.page.html',
   styleUrls: ['./home.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class HomePage implements OnDestroy, OnInit {

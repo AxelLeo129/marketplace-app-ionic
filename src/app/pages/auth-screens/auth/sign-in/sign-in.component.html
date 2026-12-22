@@ -1,62 +1,65 @@
 <ion-card>
-
-  <form [formGroup]="form"> 
-  
+  <form [formGroup]="form">
     <ion-item lines="none" class="ion-margin-bottom">
-      <ion-input 
+      <ion-input
         label=""
         placeholder="Correo electrónico"
-        formControlName="email" 
+        formControlName="email"
         type="email"
-        errorText="* Ingresa un correo electrónico válido">
+        errorText="* Ingresa un correo electrónico válido"
+      >
       </ion-input>
     </ion-item>
-  
+
     <ion-item lines="none">
-      <ion-icon 
-        [name]="type ? 'eye' : 'eye-off'" 
-        slot="end" 
-        color="dark" 
-        (click)="changeType()">
+      <ion-icon
+        [name]="type ? 'eye' : 'eye-off'"
+        slot="end"
+        color="dark"
+        (click)="changeType()"
+      >
       </ion-icon>
-      <ion-input 
+      <ion-input
         label=""
-        formControlName="password" 
-        [type]="type ? 'password' : 'text'" 
+        formControlName="password"
+        [type]="type ? 'password' : 'text'"
         placeholder="Contraseña"
-        errorText="* Por favor, ingresa tu contraseña">
+        errorText="* Por favor, ingresa tu contraseña"
+      >
       </ion-input>
     </ion-item>
-  
   </form>
-  
+
   <p class="ion-text-right ion-margin-horizontal">
-    <ion-text color="medium" (click)="forgotPassword()">¿Olvidaste tu contraseña?</ion-text>
+    <ion-text color="medium" (click)="forgotPassword()"
+      >¿Olvidaste tu contraseña?</ion-text
+    >
   </p>
-  
+
   <div class="submit_button ion-margin-horizontal">
+    @if (!isLogin) {
     <ion-button
-      *ngIf="!isLogin"
       class="ion-margin-horizontal"
-      size="large" 
-      expand="block" 
-      shape="round" 
+      size="large"
+      expand="block"
+      shape="round"
       color="primary"
       [strong]="true"
-      (click)="onSubmit()">
+      (click)="onSubmit()"
+    >
       <ion-text>Iniciar sesión</ion-text>
     </ion-button>
-  
-    <ion-button 
-      *ngIf="isLogin"
+    } @if (isLogin) {
+    <ion-button
       class="ion-margin-horizontal"
-      size="large" 
-      expand="block" 
-      shape="round" 
-      color="primary" 
-      [disabled]="!form.valid">
+      size="large"
+      expand="block"
+      shape="round"
+      color="primary"
+      [disabled]="!form.valid"
+    >
       <ion-spinner name="circles"></ion-spinner>
     </ion-button>
+    }
   </div>
-    
 </ion-card>

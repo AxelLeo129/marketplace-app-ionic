@@ -1,130 +1,143 @@
 <ion-header>
   <ion-toolbar>
     <ion-title color="primary">Carrito</ion-title>
-    <ion-buttons slot="start" *ngIf="urlCheck && urlCheck != 'tabs'">
+    @if (urlCheck && urlCheck != 'tabs') {
+    <ion-buttons slot="start">
       <ion-back-button></ion-back-button>
     </ion-buttons>
+    }
   </ion-toolbar>
 </ion-header>
 
 <ion-content color="light">
-
-  <app-empty-screen *ngIf="!restaurant?.name"></app-empty-screen>
-
-  <ng-container *ngIf="restaurant?.name">
-    <ion-list lines="none">
-
-      <ion-item class="borderBottomSmall cartData">
-        <ion-thumbnail slot="start">
-          <ion-img [src]="restaurant?.image_url"></ion-img>
-        </ion-thumbnail>
-        <ion-label>
-          {{ restaurant?.name }}
-          <p>
-            <ion-note class="ion-text-wrap" color="medium">
-              {{ restaurant?.address }}
-            </ion-note>
-          </p>
-        </ion-label>
-      </ion-item>
-
-      <app-cart-item 
-        *ngFor="let item of model?.cart; let i = index"
-        [item]="item"
-        [index]="i"
-        (add)="quantityPlus($event)"
-        (minus)="quantityMinus($event)">
-      </app-cart-item>
-
-    </ion-list>
-  
-    <ion-list lines="none" class="coupon">
-
-      <ion-item-divider mode="md" color="light">
-        <ion-label class="ion-no-margin" color="dark">Ofertas & Beneficios</ion-label>
-      </ion-item-divider>
-  
-      <ion-item 
-        *ngIf="!selectedCoupon" 
-        class="offer" 
-        [detail]="true" 
-        (click)="applyCoupon = true">
-        <ion-label>Aplicar cupón</ion-label>
-      </ion-item>
-
-      <ion-item 
-        *ngIf="selectedCoupon"
-        class="offer selected_coupon">
-        <ion-label>
-          '{{selectedCoupon.code}}' aplicado
-          <p>
-            <ion-icon name="checkmark-sharp" color="primary"></ion-icon>
-            <ion-text color="primary">
-              <strong>{{currency}}{{selectedCoupon.value}}</strong>
-            </ion-text>
-            <ion-text class="coupon_text">
-              ahorros con cupones
-            </ion-text>
-          </p>
-        </ion-label>
-        <ion-button fill="clear" color="danger" [strong]="true" (click)="removeCoupon()">
-          <ion-text>Quitar</ion-text>
-        </ion-button>
-      </ion-item>
-
-    </ion-list>
-
-    <ion-list-header>
-      <ion-label color="primary">Detalles de la factura</ion-label>
-    </ion-list-header>
-  
-    <ion-list lines="none">
-
-      
-      <ion-item>
-        <ion-label color="dark">{{selectedCoupon ? "Precio base" : "Subtotal"}}</ion-label>
-        <ion-text slot="end" color="dark">{{currency}}{{ total | number: '0.2-2'}}</ion-text>
-      </ion-item>
-
-      <ion-item *ngIf="selectedCoupon" class="dashedLightBorderTop">
-        <ion-label color="dark">Descuento</ion-label>
-        <ion-text slot="end" color="success">- {{currency}}{{ getDiscount() | number: '0.2-2'}}</ion-text>
-      </ion-item>
-
-      <ion-item *ngIf="selectedCoupon">
-        <ion-label color="dark">Subtotal</ion-label>
-        <ion-text slot="end" color="dark">{{currency}}{{ (total - getDiscount()) | number: '0.2-2'}}</ion-text>
-      </ion-item>
-
-      <ion-item>
-        <ion-label color="dark">Impuestos</ion-label>
-        <ion-text slot="end" color="dark">{{currency}}{{ ((total - getDiscount()) * .07) | number: '0.2-2'}}</ion-text>
-      </ion-item>
-
-      @if(model?.order_type == 'delivery') {
-        <ion-item>
-          <ion-label color="dark">Costo de entrega</ion-label>
-          <ion-text slot="end" color="dark">{{currency}}{{ shippingCost | number: '0.2-2'}}</ion-text>
-        </ion-item>
-      }
-
-      <ion-item class="dashedBorderTop">
-        <ion-label color="dark">Total de la factura</ion-label>
-        <ion-text slot="end" color="dark"><strong>{{currency}}{{ (total - getDiscount()) + (model?.order_type == 'delivery' ? shippingCost : 0) + ((total - getDiscount()) * .07) | number: '0.2-2'}}</strong></ion-text>
-      </ion-item>
-
-    </ion-list>
-
-  </ng-container>
-
-
+  @if (!restaurant?.name) {
+  <app-empty-screen></app-empty-screen>
+  } @if (restaurant?.name) {
+  <ion-list lines="none">
+    <ion-item class="borderBottomSmall cartData">
+      <ion-thumbnail slot="start">
+        <ion-img [src]="$safeNavigationMigration(restaurant?.image_url)"></ion-img>
+      </ion-thumbnail>
+      <ion-label>
+        {{ restaurant?.name }}
+        <p>
+          <ion-note class="ion-text-wrap" color="medium">
+            {{ restaurant?.address }}
+          </ion-note>
+        </p>
+      </ion-label>
+    </ion-item>
+    @for (item of model?.cart; track item; let i = $index) {
+    <app-cart-item
+      [item]="item"
+      [index]="i"
+      (add)="quantityPlus($event)"
+      (minus)="quantityMinus($event)"
+    >
+    </app-cart-item>
+    }
+  </ion-list>
+  <ion-list lines="none" class="coupon">
+    <ion-item-divider mode="md" color="light">
+      <ion-label class="ion-no-margin" color="dark"
+        >Ofertas & Beneficios</ion-label
+      >
+    </ion-item-divider>
+    @if (!selectedCoupon) {
+    <ion-item class="offer" [detail]="true" (click)="applyCoupon = true">
+      <ion-label>Aplicar cupón</ion-label>
+    </ion-item>
+    } @if (selectedCoupon) {
+    <ion-item class="offer selected_coupon">
+      <ion-label>
+        '{{selectedCoupon.code}}' aplicado
+        <p>
+          <ion-icon name="checkmark-sharp" color="primary"></ion-icon>
+          <ion-text color="primary">
+            <strong>{{currency}}{{selectedCoupon.value}}</strong>
+          </ion-text>
+          <ion-text class="coupon_text"> ahorros con cupones </ion-text>
+        </p>
+      </ion-label>
+      <ion-button
+        fill="clear"
+        color="danger"
+        [strong]="true"
+        (click)="removeCoupon()"
+      >
+        <ion-text>Quitar</ion-text>
+      </ion-button>
+    </ion-item>
+    }
+  </ion-list>
+  <ion-list-header>
+    <ion-label color="primary">Detalles de la factura</ion-label>
+  </ion-list-header>
+  <ion-list lines="none">
+    <ion-item>
+      <ion-label color="dark"
+        >{{selectedCoupon ? "Precio base" : "Subtotal"}}</ion-label
+      >
+      <ion-text slot="end" color="dark"
+        >{{currency}}{{ total | number: '0.2-2'}}</ion-text
+      >
+    </ion-item>
+    @if (selectedCoupon) {
+    <ion-item class="dashedLightBorderTop">
+      <ion-label color="dark">Descuento</ion-label>
+      <ion-text slot="end" color="success"
+        >- {{currency}}{{ getDiscount() | number: '0.2-2'}}</ion-text
+      >
+    </ion-item>
+    } @if (selectedCoupon) {
+    <ion-item>
+      <ion-label color="dark">Subtotal</ion-label>
+      <ion-text slot="end" color="dark"
+        >{{currency}}{{ (total - getDiscount()) | number: '0.2-2'}}</ion-text
+      >
+    </ion-item>
+    }
+    <ion-item>
+      <ion-label color="dark">Impuestos</ion-label>
+      <ion-text slot="end" color="dark"
+        >{{currency}}{{ ((total - getDiscount()) * .07) | number:
+        '0.2-2'}}</ion-text
+      >
+    </ion-item>
+    @if(model?.order_type == 'delivery') {
+    <ion-item>
+      <ion-label color="dark">Costo de entrega</ion-label>
+      <ion-text slot="end" color="dark"
+        >{{currency}}{{ shippingCost | number: '0.2-2'}}</ion-text
+      >
+    </ion-item>
+    }
+    <ion-item class="dashedBorderTop">
+      <ion-label color="dark">Total de la factura</ion-label>
+      <ion-text slot="end" color="dark"
+        ><strong
+          >{{currency}}{{ (total - getDiscount()) + (model?.order_type ==
+          'delivery' ? shippingCost : 0) + ((total - getDiscount()) * .07) |
+          number: '0.2-2'}}</strong
+        ></ion-text
+      >
+    </ion-item>
+  </ion-list>
+  }
 </ion-content>
 
-<ion-footer *ngIf="restaurant?.name">
+@if (restaurant?.name) {
+<ion-footer>
   <ion-toolbar>
-    <ion-row *ngIf="!location?.latitud">
+    @if (!location?.latitud) {
+    <ion-row>
       <ion-col size="6">
-        <ion-button expand="block" fill="outline" color="success" (click)="addAddress()">
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="success"
+          (click)="addAddress()"
+        >
           AGREGAR DIRECCIÓN
         </ion-button>
       </ion-col>
@@ -133,20 +146,31 @@
           CAMBIAR DIRECCIÓN
         </ion-button>
       </ion-col>
-    </ion-row>    
-    <ion-item lines="none" *ngIf="location?.latitud">
-      <ion-button slot="end" size="small" fill="clear" (click)="changeAddress()">CAMBIAR</ion-button>
+    </ion-row>
+    } @if (location?.latitud) {
+    <ion-item lines="none">
+      <ion-button slot="end" size="small" fill="clear" (click)="changeAddress()"
+        >CAMBIAR</ion-button
+      >
       <ion-icon slot="start" name="home-outline"></ion-icon>
       <ion-label>
         <h5>Entregar en {{location?.exactAddress}}</h5>
         <ion-text color="medium"><p>{{location?.exactAddress}}</p></ion-text>
       </ion-label>
     </ion-item>
-    <ion-row *ngIf="location?.latitud">
-      <ion-col size="6" class="ion-no-padding finalAmt" (click)="scrollToBottom()">
+    } @if (location?.latitud) {
+    <ion-row>
+      <ion-col
+        size="6"
+        class="ion-no-padding finalAmt"
+        (click)="scrollToBottom()"
+      >
         <ion-item lines="none" color="light" class="ion-no-padding">
           <ion-label>
-            <h6>{{currency}}{{ (total - getDiscount()) + (model?.order_type == 'delivery' ? shippingCost : 0) | number: '0.2-2'}}</h6>
+            <h6>
+              {{currency}}{{ (total - getDiscount()) + (model?.order_type ==
+              'delivery' ? shippingCost : 0) | number: '0.2-2'}}
+            </h6>
             <ion-text color="success">
               VER DETALLES DE LA FACTURA
               <ion-icon name="chevron-down-outline"></ion-icon>
@@ -154,23 +178,31 @@
           </ion-label>
         </ion-item>
       </ion-col>
-      <ion-col size="6" class="ion-text-center colStyle" (click)="makePayment()">
-        <ion-button color="white" fill="clear" [strong]="true">HACER PEDIDO</ion-button>
+      <ion-col
+        size="6"
+        class="ion-text-center colStyle"
+        (click)="makePayment()"
+      >
+        <ion-button color="white" fill="clear" [strong]="true"
+          >HACER PEDIDO</ion-button
+        >
       </ion-col>
     </ion-row>
+    }
   </ion-toolbar>
-
   <ion-modal
     #coupon_modal
     (didDismiss)="applyCoupon = false"
-    [isOpen]="applyCoupon">
+    [isOpen]="applyCoupon"
+  >
     <ng-template>
-      <app-coupons 
-        [restaurant_id]="restaurant?._id"
+      <app-coupons
+        [restaurant_id]="$safeNavigationMigration(restaurant?._id)"
         [orderTotal]="0"
-        (close)="closeCouponModal($event)">
+        (close)="closeCouponModal($event)"
+      >
       </app-coupons>
     </ng-template>
   </ion-modal>
-
 </ion-footer>
+}

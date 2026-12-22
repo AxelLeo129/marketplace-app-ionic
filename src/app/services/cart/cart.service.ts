@@ -3,7 +3,7 @@ import { Strings } from 'src/app/enum/strings.enum';
 import { Cart, CartItem } from 'src/app/interfaces/cart.interface';
 import { GlobalService } from '../global/global.service';
 import { StorageService } from '../storage/storage.service';
-import { NavController } from '@ionic/angular';
+import { NavController } from '@ionic/angular/lazy';
 import { BehaviorSubject } from 'rxjs';
 import { cloneDeep } from 'lodash';
 

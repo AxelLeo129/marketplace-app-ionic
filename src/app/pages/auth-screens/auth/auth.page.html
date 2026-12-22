@@ -1,5 +1,4 @@
 <ion-content [fullscreen]="true">
-
   <div class="logo" align="center">
     <ion-avatar>
       <img src="assets/imgs/logo.png" />
@@ -16,8 +15,11 @@
     </ion-segment>
   </div>
 
-  <app-sign-in *ngIf="segmentValue == '1'" (resetPwd)="openResetPwdModal($event)"></app-sign-in>
-  <app-sign-up *ngIf="segmentValue == '2'" (segmentChange)="segmentChanged($event)"></app-sign-up>
+  @if (segmentValue == '1') {
+  <app-sign-in (resetPwd)="openResetPwdModal($event)"></app-sign-in>
+  } @if (segmentValue == '2') {
+  <app-sign-up (segmentChange)="segmentChanged($event)"></app-sign-up>
+  }
 
   <ion-modal
     #forgot_pwd_modal
@@ -25,15 +27,16 @@
     cssClass="inline_modal"
     (didDismiss)="reset($event)"
     [breakpoints]="[0.1, 0.5, 0.9]"
-    [initialBreakpoint]="0.5">
+    [initialBreakpoint]="0.5"
+  >
     <ng-template>
       <app-reset-password
         [model]="resetPwdModel"
         (check_email)="sendResetPasswordEmailOtp($event)"
         (verify_otp)="verifyResetPasswordOtp($event)"
-        (set_password)="resetPassword($event)">
+        (set_password)="resetPassword($event)"
+      >
       </app-reset-password>
     </ng-template>
   </ion-modal>
-
 </ion-content>

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, Input, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { LoginResponse } from 'src/app/interfaces/auth';
 import { User } from 'src/app/models/user.model';
@@ -10,6 +10,7 @@ import { ProfileService } from 'src/app/services/profile/profile.service';
   selector: 'app-edit-profile',
   templateUrl: './edit-profile.component.html',
   styleUrls: ['./edit-profile.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class EditProfileComponent implements OnInit {

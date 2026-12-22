@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { GlobalService } from 'src/app/services/global/global.service';
 import { Order } from 'src/app/models/order.model';
 import { Strings } from 'src/app/enum/strings.enum';
@@ -15,6 +15,7 @@ import { status } from 'src/app/utils/constants';
   selector: 'app-order',
   templateUrl: './order.component.html',
   styleUrls: ['./order.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class OrderComponent {

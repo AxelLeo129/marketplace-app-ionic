@@ -10,12 +10,13 @@
 
 Realizado con las siguientes tecnologías:
 
-- Node JS v20.19.0
-- NPM v10.9.2
+- Node JS v26.15.1
+- NPM v11
 - Javascript
-- Typesscript
-- Angular 19.2.0
-- Ionic 8.0.0
+- TypeScript 6.0
+- Angular 22.3
+- Ionic 9.1
+- Capacitor 9.2
 
 ## Instalación
 
@@ -30,9 +31,9 @@ Sigue estos pasos para configurar el proyecto localmente:
 
 2. Instalar Node JS y agregar entorno local
 
-    Asegúrate tener la versión de Node JS v20.14.0 instalada. Si aún no lo tienes, puedes descargarlo desde la [página oficial de Node JS](https://nodejs.org/en/download).
+    Asegúrate tener la versión de Node JS v26 (ver `.nvmrc`) instalada. Si aún no lo tienes, puedes descargarlo desde la [página oficial de Node JS](https://nodejs.org/en/download).
     
-    Haz lo mismo con Angular 19. Si aún no lo tienes, puedes descargarlo desde la [página oficial de Angular](https://angular.dev/overview).
+    Haz lo mismo con Angular 22. Si aún no lo tienes, puedes descargarlo desde la [página oficial de Angular](https://angular.dev/overview).
 
     Igualmente debes de instalar Ionic. Si aún no cuentas con él, puedes descargarlo desde la [página oficial de Ionic](https://ionicframework.com/docs/intro/cli)
 

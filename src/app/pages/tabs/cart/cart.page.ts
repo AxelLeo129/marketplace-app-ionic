@@ -1,6 +1,6 @@
 import { GlobalService } from 'src/app/services/global/global.service';
-import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { IonContent, IonModal, NavController } from '@ionic/angular';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { IonContent, IonModal, NavController } from '@ionic/angular/lazy';
 import { Address } from 'src/app/models/address.model';
 import { TemporalCart } from 'src/app/interfaces/cart.interface';
 import { NavigationEnd, NavigationExtras, Router } from '@angular/router';
@@ -18,6 +18,7 @@ import { cloneDeep } from 'lodash';
   selector: 'app-cart',
   templateUrl: './cart.page.html',
   styleUrls: ['./cart.page.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CartPage implements OnInit, OnDestroy {

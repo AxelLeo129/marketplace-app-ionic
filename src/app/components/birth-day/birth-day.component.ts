@@ -1,5 +1,5 @@
-import { Component, ViewChild } from "@angular/core";
-import { IonDatetime } from "@ionic/angular";
+import { Component, ViewChild, ChangeDetectionStrategy } from "@angular/core";
+import { IonDatetime } from "@ionic/angular/lazy";
 import { GeneralService } from "src/app/services/general.service";
 import { GlobalService } from "src/app/services/global/global.service";
 import { StorageService } from "src/app/services/storage/storage.service";
@@ -12,6 +12,7 @@ import { StorageService } from "src/app/services/storage/storage.service";
   selector: 'app-search-location',
   templateUrl: './birth-day.component.html',
   styleUrls: ['./birth-day.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class BirthDayComponent {

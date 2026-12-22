@@ -2,7 +2,7 @@ import { ProductDetailsPageRoutingModule } from './product-details-routing.modul
 import { CommonModule } from "@angular/common";
 import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
-import { IonicModule } from "@ionic/angular";
+import { IonicModule } from "@ionic/angular/lazy";
 import { ComponentsModule } from 'src/app/components/components.module';
 import { ProductDetailsPage } from './product-details.page';
 

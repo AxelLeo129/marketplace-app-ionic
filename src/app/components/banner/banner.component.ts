@@ -1,6 +1,6 @@
 import { Router } from '@angular/router';
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { IonicSlides } from '@ionic/angular';
+import { Component, EventEmitter, Input, Output, ChangeDetectionStrategy } from '@angular/core';
+import { IonicSlides } from '@ionic/angular/lazy';
 import { Banner } from 'src/app/interfaces/banner.interface';
 
 /**
@@ -12,6 +12,7 @@ import { Banner } from 'src/app/interfaces/banner.interface';
   selector: 'app-banner',
   templateUrl: './banner.component.html',
   styleUrls: ['./banner.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class BannerComponent {
