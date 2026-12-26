@@ -133,7 +133,7 @@ export class GlobalService {
   async customStatusbar(primaryColor?: boolean) {
     if(Capacitor.getPlatform() != 'web') {
       await StatusBar.setStyle({ style: primaryColor ? Style.Light : Style.Dark });
-      if(isPlatform('android')) StatusBar.setBackgroundColor({color : primaryColor ? '#ffffff' : '#005489'});
+      if(isPlatform('android')) StatusBar.setBackgroundColor({color : primaryColor ? '#ffffff' : '#13989d'});
     }
   }
 

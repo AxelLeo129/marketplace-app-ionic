@@ -1,4 +1,4 @@
-## Contabot API
+## SIT Marketplace App
 
 ### Colaboradores
 <table>
@@ -46,10 +46,19 @@ Sigue estos pasos para configurar el proyecto localmente:
     
 4. Ejecutar el proyecto
 
-    Para ejecutar el proyecto, dentro de la misma terminal ejecuta el siguietne comando: 
+    Para ejecutar el proyecto, dentro de la misma terminal ejecuta el siguiente comando (abre http://localhost:8100):
     bash
-    ionic serve
+    npm start
     
+
+5. Usar la API Flask local (opcional)
+
+    Por defecto la app usa la API de dev (`dev.yoibop.app`). Para apuntar a Flask en tu máquina:
+    bash
+    npm run start:local
+    
+    Usa `src/environments/environment.local.ts` (`http://127.0.0.1:8000`).
+    Ahí también va la API key de Google Maps (`googleMapsApiKey`) del proyecto de SIT.
 
 ## Licencia
 
