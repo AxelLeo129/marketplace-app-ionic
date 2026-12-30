@@ -1,13 +1,13 @@
 ion-content {
-    // Fondo con gradiente desde azul (primario) a verde (secundario)
-    --background: linear-gradient(to bottom, var(--ion-color-primary), var(--ion-color-primary), var(--ion-color-secondary-tint), var(--ion-color-primary-contrast), var(--ion-color-primary-contrast));
+    // Fondo con gradiente de blanco (arriba) a turquesa SIT (abajo)
+    --background: linear-gradient(to bottom, var(--ion-color-primary-contrast), var(--ion-color-primary-contrast), var(--ion-color-secondary-tint), var(--ion-color-primary), var(--ion-color-primary));
   
     div.logo {
       margin-top: 5vh;
       margin-bottom: 8vh;
   
       ion-avatar {
-        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.15); // sombra oscura: el fondo de arriba ahora es blanco
         height: 15vh;
         width: 15vh;
   
